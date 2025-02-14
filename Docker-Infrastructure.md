@@ -1,8 +1,10 @@
+# Docker Infrastructure
+
 This page provides an overview of the **Dockerized architecture** of ft_transcendence. Our infrastructure consists of multiple containers, each serving a distinct role within the application. Below is a diagram representing the architecture:
 
 ![Docker Infrastructure](https://github.com/miguelsrmv/42Porto-Transcendence/blob/main/docs/architecture/Docker_infrastructure.png?raw=true)
 
-# Architecture Overview
+## Architecture Overview
 
 The infrastructure is divided into two main networks:
 
@@ -16,60 +18,67 @@ The infrastructure is divided into two main networks:
 
 ---
 
-# Container Breakdown
+## Container Breakdown
 
-## 1. **Server Container (Frontend)**
-   - **Tech Stack:** Nginx, TypeScript, Tailwind  
-   - **Network:** Public Transcendence Network  & Internal Transcendence Network
-   - **Responsibilities:**
-     - Serves the **Single Page Application (SPA)**.
-     - Handles **static assets** and frontend routing.
-     - Connects to the **Backend** for API requests.
-     - Acts as a reverse proxy to route traffic properly.
+### 1. **Server Container (Frontend)**
 
----
-
-## 2. **Backend Container**
-   - **Tech Stack:** Node.js, Fastify  
-   - **Network:** Internal Transcendence Network  
-   - **Responsibilities:**
-     - Manages **user authentication** (Google Sign-In, 2FA, JWT).
-     - Handles **game logic** and matchmaking.
-     - Communicates with **Database** for storing user data.
-     - Interfaces with the **Blockchain Container** for on-chain data storage.
+- **Tech Stack:** Nginx, TypeScript, Tailwind  
+- **Network:** Public Transcendence Network  & Internal Transcendence Network
+- **Responsibilities:**
+  - Serves the **Single Page Application (SPA)**.
+  - Handles **static assets** and frontend routing.
+  - Connects to the **Backend** for API requests.
+  - Acts as a reverse proxy to route traffic properly.
 
 ---
 
-## 3. **Database Container**
-   - **Tech Stack:** SQLite  
-   - **Network:** Internal Transcendence Network  
-   - **Storage:** Mounted **DB Volume** for persistent data.  
-   - **Responsibilities:**
-     - Stores **user accounts, game history, and settings**.
-     - Manages **secure access** to player data.
-     - Ensures **fast retrieval** of necessary records.
+### 2. **Backend Container**
+
+- **Tech Stack:** Node.js, Fastify  
+- **Network:** Internal Transcendence Network  
+- **Responsibilities:**
+  - Manages **user authentication** (Google Sign-In, 2FA, JWT).
+  - Handles **game logic** and matchmaking.
+  - Communicates with **Database** for storing user data.
+  - Interfaces with the **Blockchain Container** for on-chain data storage.
 
 ---
 
-## 4. **Blockchain Container**
-   - **Tech Stack:** Avalanche, Solidity  
-   - **Network:** Internal Transcendence Network  
-   - **Storage:** Mounted **BC Volume** for blockchain data.  
-   - **Responsibilities:**
-     - Handles **decentralized game-related data** storage.
-     - Manages **smart contracts** for secure, tamper-proof game records.
-     - Ensures **transparency** in game results and rewards.
+### 3. **Database Container**
+
+- **Tech Stack:** SQLite  
+- **Network:** Internal Transcendence Network  
+- **Storage:** Mounted **DB Volume** for persistent data.  
+- **Responsibilities:**
+  - Stores **user accounts, game history, and settings**.
+  - Manages **secure access** to player data.
+  - Ensures **fast retrieval** of necessary records.
 
 ---
 
-# Volumes for Data Persistence
+### 4. **Blockchain Container**
+
+- **Tech Stack:** Avalanche, Solidity  
+- **Network:** Internal Transcendence Network  
+- **Storage:** Mounted **BC Volume** for blockchain data.  
+- **Responsibilities:**
+  - Handles **decentralized game-related data** storage.
+  - Manages **smart contracts** for secure, tamper-proof game records.
+  - Ensures **transparency** in game results and rewards.
+
+---
+
+## Volumes for Data Persistence
+
 - **DB Volume** → Stores SQLite database files.  
 - **BC Volume** → Stores blockchain-related data.  
 
 ---
 
-# Summary
+## Summary
+
 The **Dockerized infrastructure** ensures:
+
 - **Scalability**: Each component is in an isolated container.  
 - **Security**: Internal communication is protected.  
 - **Persistence**: Data is stored in mounted volumes.  
