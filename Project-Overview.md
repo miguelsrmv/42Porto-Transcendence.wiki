@@ -26,7 +26,7 @@
 4. **Users can track their stats** and view leaderboards.
 Note: Games can be played locally, remotely, as single games or as parts of tournaments.
 
-# Other plans:
+# Other plans
 - JWT for user authentication.
 - Enhancing matchmaking with ranking/elo system.
 - Displaying user stats.
