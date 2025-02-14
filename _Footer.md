@@ -1,1 +1,1 @@
-ft_transcendence by mde-sa--, damachad & tiaferna @ 42Porto
+ft_transcendence by mde-sa--[https://github.com/miguelsrmv], damachad[https://github.com/damachad] & tiaferna[https://github.com/TiagoMartins14] @ 42Porto
