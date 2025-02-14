@@ -1,10 +1,10 @@
-# Docker Infrastructure
+# Architecture Overview
 
 This page provides an overview of the **Dockerized architecture** of ft_transcendence. Our infrastructure consists of multiple containers, each serving a distinct role within the application. Below is a diagram representing the architecture:
 
 ![Docker Infrastructure](https://github.com/miguelsrmv/42Porto-Transcendence/blob/main/docs/architecture/Docker_infrastructure.png?raw=true)
 
-## Architecture Overview
+## Infrastructure
 
 The infrastructure is divided into two main networks:
 
