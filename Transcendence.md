@@ -19,63 +19,20 @@
 - **Containerization**: Docker & Docker Compose.
 
 ## Repository Structure
-### Root Directory
+- The repository structure can be read at the repos' home README.md file.
 
-- `Makefile`: Contains build automation rules and commands for the project
-- `en.subject.pdf`: Project requirements and specifications document
-- `srcs/`: Source code and infrastructure configurations
-- `assets/`: Static resources, media files, and other project assets
-- `docs/`: Comprehensive project documentation
+## How It Works
+1. **Users sign in** using Google authentication and optionally enable 2FA, or as guests.
+2. **Matchmaking pairs players** for a Pong game.
+3. **Game results are stored** in a database and optionally recorded on the blockchain.
+4. **Users can track their stats** and view leaderboards.
+Note: Games can be played locally, remotely, as single games or as parts of tournaments.
 
-### Documentation Structure (`docs/`)
+## Other plans:
+- JWT for user authentication.
+- Enhancing matchmaking with ranking/elo system.
+- Displaying user stats.
+- Solidity smart contracts for storing game results, player rankings, etc.
+- Improving game customization (skins, themes, power-ups, etc.).
 
-#### API Documentation (`docs/api/`)
-- API specifications
-- Endpoint documentation
-- Request/response examples
-- Authentication details
-
-#### Architecture (`docs/architecture/`)
-- System design documents
-- Infrastructure diagrams
-
-#### Contributing Guidelines (`docs/contributing/`)
-- Development workflow
-- Code style guides
-- Pull request procedures
-- Best practices
-
-#### Documentation Assets (`docs/images/`)
-- Images used in documentation
-- Diagrams
-- Screenshots
-
-#### Logs (`docs/logs/`)
-- Team meeting minutes
-- Decision records
-- Issue tracking logs
-- Important discussions and decisions
-
-### Source Code Structure (`srcs/`)
-
-#### Requirements (`srcs/requirements/`)
-Contains Dockerfiles and configurations for different services
-
-##### Backend (`backend/`)
-- Backend service Dockerfile
-- Application server configuration
-
-##### Blockchain (`blockchain/`)
-- Blockchain service Dockerfile
-- Blockchain node configuration
-
-##### Database (`database/`)
-- Database service Dockerfile
-- Database initialization scripts
-
-##### Server (`server/`)
-- Web server Dockerfile
-- Server configuration files
-
-##### Root Level (`srcs/requirements/`)
-- `docker-compose.yml`: Defines and configures all services
+For detailed documentation, refer to individual sections in this wiki!
