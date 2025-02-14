@@ -1,6 +1,4 @@
-# Home
-
-## Introduction
+# Project Overview
 
 **ft_transcendence** is a full-stack web application that allows users to play Pong online against each other. It features authentication via Google Sign-In and Two-Factor Authentication (2FA), a matchmaking system, and a blockchain-based score storage using Avalanche and Solidity.
 
