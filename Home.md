@@ -1,42 +1,22 @@
-# Project Overview
+# Welcome to the ft_transcendence Wiki!  
 
-**ft_transcendence** is a full-stack web application that allows users to play Pong online against each other. It features authentication via Google Sign-In and Two-Factor Authentication (2FA), a matchmaking system, and a blockchain-based score storage using Avalanche and Solidity.
+This wiki contains all the necessary documentation for **ft_transcendence**, a multiplayer Pong game built using **TypeScript/Tailwind (frontend), Node.js/Fastify (backend), SQLite (database), and Avalanche/Solidity (blockchain storage)**.  
 
-# Goals & Features
+## 🛠 Description 
+ft_transcendence is a **full-stack web application** that enables users to play Pong online with **Google Sign-In, 2FA authentication, JWT-based sessions, and blockchain integration**.  
 
-- **Multiplayer Pong Game**: Real-time gameplay with matchmaking.
-- **User Authentication**: Google Sign-In and 2FA.
-- **Secure Session Management**: JWT-based authentication.
-- **Blockchain Integration**: Storing game-related data using Avalanche & Solidity.
-- **Containerized Deployment**: Docker-based infrastructure for easy deployment.
-- **Scalable & Modular Architecture**: Designed to be extendable and easy to maintain.
+## 📂 Documentation  
+Here’s a quick overview of the available pages:  
 
-# Tech Stack
+- **[Project Overview](https://github.com/miguelsrmv/42Porto-Transcendence/wiki/Project-Overview)** – General description, tech stack, and features.  
+- **[Docker Architecture](https://github.com/miguelsrmv/42Porto-Transcendence/wiki/Docker-Architecture)** – Containerized setup, services, and infrastructure.  
 
-- **Frontend**: TypeScript, TailwindCSS, Nginx (serving SPA).
-- **Backend**: Node.js, Fastify.
-- **Database**: SQLite.
-- **Blockchain**: Avalanche, Solidity.
-- **Containerization**: Docker & Docker Compose.
+More sections will be added as the project progresses.  
 
-# Repository Structure
+## 🚀 Getting Started  
+To run the project locally:  
 
-- The repository structure can be read at the repos' home README.md file.
-
-# How It Works
-
-1. **Users sign in** using Google authentication and optionally enable 2FA, or as guests.
-2. **Matchmaking pairs players** for a Pong game.
-3. **Game results are stored** in a database and optionally recorded on the blockchain.
-4. **Users can track their stats** and view leaderboards.
-Note: Games can be played locally, remotely, as single games or as parts of tournaments.
-
-# Other plans
-
-- JWT for user authentication.
-- Enhancing matchmaking with ranking/elo system.
-- Displaying user stats.
-- Solidity smart contracts for storing game results, player rankings, etc.
-- Improving game customization (skins, themes, power-ups, etc.).
-
-For detailed documentation, refer to individual sections in this wiki!
+1. Clone the repository:  
+   ```sh
+   git clone https://github.com/miguelsrmv/42Porto-Transcendence.git
+   cd 42Porto-Transcendence
