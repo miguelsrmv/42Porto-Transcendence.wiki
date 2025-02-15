@@ -1,4 +1,4 @@
 # Wiki Navigation  
-- [Home] (https://github.com/miguelsrmv/42Porto-Transcendence/wiki)
+- [Home](https://github.com/miguelsrmv/42Porto-Transcendence/wiki)
 - [Project Overview](https://github.com/miguelsrmv/42Porto-Transcendence/wiki/Project-Overview)  
 - [Docker Architecture](https://github.com/miguelsrmv/42Porto-Transcendence/wiki/Docker-Architecture)
