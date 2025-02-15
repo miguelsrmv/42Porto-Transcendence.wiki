@@ -1,10 +1,8 @@
-# Architecture Overview
-
 This page provides an overview of the **Dockerized architecture** of ft_transcendence. Our infrastructure consists of multiple containers, each serving a distinct role within the application. Below is a diagram representing the architecture:
 
 ![Docker Infrastructure](https://github.com/miguelsrmv/42Porto-Transcendence/blob/main/docs/architecture/Docker_infrastructure.png?raw=true)
 
-## Infrastructure
+# Docker Infrastructure
 
 The infrastructure is divided into two main networks:
 
@@ -18,9 +16,9 @@ The infrastructure is divided into two main networks:
 
 ---
 
-## Container Breakdown
+# Container Breakdown
 
-### 1. **Server Container (Frontend)**
+## 1. **Server Container (Frontend)**
 
 - **Tech Stack:** Nginx, TypeScript, Tailwind  
 - **Network:** Public Transcendence Network  & Internal Transcendence Network
@@ -32,7 +30,7 @@ The infrastructure is divided into two main networks:
 
 ---
 
-### 2. **Backend Container**
+## 2. **Backend Container**
 
 - **Tech Stack:** Node.js, Fastify  
 - **Network:** Internal Transcendence Network  
@@ -44,7 +42,7 @@ The infrastructure is divided into two main networks:
 
 ---
 
-### 3. **Database Container**
+## 3. **Database Container**
 
 - **Tech Stack:** SQLite  
 - **Network:** Internal Transcendence Network  
@@ -56,7 +54,7 @@ The infrastructure is divided into two main networks:
 
 ---
 
-### 4. **Blockchain Container**
+## 4. **Blockchain Container**
 
 - **Tech Stack:** Avalanche, Solidity  
 - **Network:** Internal Transcendence Network  
@@ -68,14 +66,14 @@ The infrastructure is divided into two main networks:
 
 ---
 
-## Volumes for Data Persistence
+# Volumes for Data Persistence
 
 - **DB Volume** → Stores SQLite database files.  
 - **BC Volume** → Stores blockchain-related data.  
 
 ---
 
-## Summary
+# Summary
 
 The **Dockerized infrastructure** ensures:
 
