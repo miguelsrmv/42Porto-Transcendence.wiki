@@ -2,7 +2,7 @@ This page provides an overview of the **Dockerized architecture** of ft_transcen
 
 ![Docker Infrastructure](https://github.com/miguelsrmv/42Porto-Transcendence/blob/main/docs/architecture/Docker_infrastructure.png?raw=true)
 
-# Docker Infrastructure
+# Network Infrastructure
 
 The infrastructure is divided into two main networks:
 
