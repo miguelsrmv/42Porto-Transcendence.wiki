@@ -42,19 +42,7 @@ The infrastructure is divided into two main networks:
 
 ---
 
-## 3. **Database Container**
-
-- **Tech Stack:** SQLite  
-- **Network:** Internal Transcendence Network  
-- **Storage:** Mounted **DB Volume** for persistent data.  
-- **Responsibilities:**
-  - Stores **user accounts, game history, and settings**.
-  - Manages **secure access** to player data.
-  - Ensures **fast retrieval** of necessary records.
-
----
-
-## 4. **Blockchain Container**
+## 3. **Blockchain Container**
 
 - **Tech Stack:** Avalanche, Solidity  
 - **Network:** Internal Transcendence Network  
@@ -68,7 +56,7 @@ The infrastructure is divided into two main networks:
 
 # Volumes for Data Persistence
 
-- **DB Volume** → Stores SQLite database files.  
+- **DB Volume** → Stores SQLite database files.
 - **BC Volume** → Stores blockchain-related data.  
 
 ---
