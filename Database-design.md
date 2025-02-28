@@ -1,0 +1,28 @@
+In this page, a simple overview of the database design of ft_transcendence is presented. Below is the database schema and its ER diagram.
+
+<div class="container">
+  <img src="https://github.com/user-attachments/assets/c37f17a1-849a-44dd-8dcc-19aee61c6dd2" alt="Database Schema" width=59% />  
+  <img src="https://github.com/user-attachments/assets/7895cc2a-188e-480f-a9d1-a4f5fd44df2c" alt="ER Diagram" width=40% />  
+</div>
+
+
+# User Management
+- **USER**: Stores player details such as username, email, profile picture, experience points, and win/loss stats.   
+- **FRIEND**: Handles user friendships, including friendship start date, status, and who sent the request (initiator).   
+# Tournament & Matches
+- **GAME_INVITE**: Tracks game invitations that users can accept or decline.   
+- **TOURNAMENT**: Defines tournaments, including creator, start date, and max participants.   
+- **TOURNAMENT_PARTICIPANT**: Tracks users participating in a tournament with optional alias and final ranking.   
+- **MATCH**: Stores individual match details like date, mode, duration, and associated tournament.   
+- **MATCH_SETTINGS**: Defines settings for a match, such as power-ups, ball speed, paddle speed, and map.   
+# Gameplay Tracking
+- **MATCH_PARTICIPANT**: Links users to matches, recording scored points and whether they won.   
+- **MATCH_EVENT**: Logs in-game events (e.g., goal scored, power-up used) with timestamps.   
+
+![ER diagram](https://github.com/user-attachments/assets/7895cc2a-188e-480f-a9d1-a4f5fd44df2c)
+
+
+### Notes:
+- Some views may be created to facilitate fetching certain data (e.g., a leaderboard view that dynamically ranks users based on experience and wins).
+- Tournament results will be stored in the Blockchain
+
