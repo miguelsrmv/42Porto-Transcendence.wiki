@@ -20,8 +20,6 @@ In this page, a simple overview of the database design of ft_transcendence is pr
 - **MATCH_PARTICIPANT**: Links users to matches, recording scored points and whether they won.   
 - **MATCH_EVENT**: Logs in-game events (e.g., goal scored, power-up used) with timestamps.   
 
-![ER diagram](https://github.com/user-attachments/assets/7895cc2a-188e-480f-a9d1-a4f5fd44df2c)
-
 
 ### Notes:
 - Some views may be created to facilitate fetching certain data (e.g., a leaderboard view that dynamically ranks users based on experience and wins).
