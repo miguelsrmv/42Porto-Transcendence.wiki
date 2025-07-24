@@ -18,7 +18,7 @@ The infrastructure is divided into two main networks:
 
 # Container Breakdown
 
-## 1. **Server Container (Frontend)**
+## 1. **Frontend Container**
 
 - **Tech Stack:** Nginx, TypeScript, Tailwind  
 - **Network:** Public Transcendence Network  & Internal Transcendence Network
