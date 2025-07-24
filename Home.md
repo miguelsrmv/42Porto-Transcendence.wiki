@@ -20,7 +20,7 @@ This was our final challenge for overcoming [42 Porto](https://www.42porto.com/p
 
 | Category       | Technologies Used                                |
 | :------------- | :----------------------------------------------- |
-| **Frontend**   | TypeScript, React, Tailwind CSS                  |
+| **Frontend**   | TypeScript, Tailwind CSS                         |
 | **Backend**    | Node.js, Fastify, WebSockets                     |
 | **Database**   | SQLite                                           |
 | **Blockchain** | Solidity, Avalanche (Fuji Testnet)               |
