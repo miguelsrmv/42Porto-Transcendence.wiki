@@ -11,10 +11,10 @@ This was our final challenge for overcoming [42 Porto](https://www.42porto.com/p
 ### **✨ Core Features**
 
 - 🎮 **Real-Time Multiplayer Pong:** Classic gameplay with a modern twist.
-- 🔒 **Secure Authentication:** Google Sign-In with mandatory 2FA.
-- 💬 **Live Chat & Social System:** Connect with friends and other players.
+- 🔒 **Secure Authentication:** Sign-In with optional 2FA.
+- 💬 **Social System:** Connect with friends and other players.
 - 🏆 **Profiles & Match History:** Track your stats and climb the leaderboard.
-- 🔗 **Blockchain-Verified Wins:** Game results are permanently stored on the Avalanche network.
+- 🔗 **Blockchain-Verified Wins:** Tournament results are permanently stored on the Avalanche network.
 
 ### **🛠️ Technology Stack**
 
