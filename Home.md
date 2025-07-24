@@ -1,8 +1,10 @@
 # **Welcome to the ft_transcendence Wiki! 🚀**
 
-This is your central hub for everything related to **ft_transcendence**, a full-stack multiplayer Pong game designed to showcase a modern and robust tech stack.
+This is the central hub for everything related to **ft_transcendence**, a full-stack multiplayer Pong game designed to showcase a modern and robust tech stack.
 
 Our goal was to build more than just a game—it's a complete web application featuring **secure authentication, real-time interaction, and innovative blockchain integration**.
+
+This was our final challenge for overcoming [42 Porto](https://www.42porto.com/pt/)'s Common Core Curriculum!
 
 ---
 
