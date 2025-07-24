@@ -8,6 +8,7 @@
 - **Blockchain Integration**: Storing game-related data using Avalanche & Solidity.
 - **Containerized Deployment**: Docker-based infrastructure for easy deployment.
 - **Scalable & Modular Architecture**: Designed to be extendable and easy to maintain.
+- **Local and Remote Gameplay**: Client-authorative for local, non-ranked games, Server-authorative for remote games.
 
 # Tech Stack
 
