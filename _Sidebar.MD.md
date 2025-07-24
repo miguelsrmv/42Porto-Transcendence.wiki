@@ -5,6 +5,6 @@
 - [SPA Architecture](https://github.com/miguelsrmv/42Porto-Transcendence/wiki/SPA-Architecture-%E2%80%90-Routing-and-View-Loading)
 - [Game State Management](https://github.com/miguelsrmv/42Porto-Transcendence/wiki/Game-State-Management-%E2%80%90-Client-vs.-Server-Authority)
 - [Database Design](https://github.com/miguelsrmv/42Porto-Transcendence/wiki/Database-design)
-
+- [Fastify Backend Architecture](https://github.com/miguelsrmv/42Porto-Transcendence/wiki/Fastify-Backend-Architecture)
 
 
