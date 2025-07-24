@@ -10,7 +10,7 @@ Here’s a quick overview of the available pages:
 
 - **[Project Overview](https://github.com/miguelsrmv/42Porto-Transcendence/wiki/Project-Overview)** – General description, tech stack, and features.  
 - **[Docker Architecture](https://github.com/miguelsrmv/42Porto-Transcendence/wiki/Docker-Architecture)** – Containerized setup, services, and infrastructure.
-- **[SPA Architecture](https://github.com/miguelsrmv/42Porto-Transcendence/wiki/SPA-Architecture-%E2%80%90-Routing-and-View-Loading) - Routing and View Loading
+- **[SPA Architecture](https://github.com/miguelsrmv/42Porto-Transcendence/wiki/SPA-Architecture-%E2%80%90-Routing-and-View-Loading)** - Routing and View Loading
 - **[Game State Management](https://github.com/miguelsrmv/42Porto-Transcendence/wiki/Game-State-Management-%E2%80%90-Client-vs.-Server-Authority)** - Client vs Server authority, design decisions when implementing the game
 - **[Database Design](https://github.com/miguelsrmv/42Porto-Transcendence/wiki/Database-design)** - Schemas and Database organization
 
