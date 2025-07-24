@@ -5,15 +5,10 @@ A Single-Page Application (SPA) is a modern web application architecture where t
 
 
 | Traditional Multi-Page App (MPA) | Our Single-Page App (SPA) |
-
 | :--- | :--- |
-
 | 1. User clicks a link. | 1. User clicks a link. |
-
 | 2. Browser sends a request to the server. | 2. JavaScript intercepts the click. |
-
 | 3. Server sends back a **brand new HTML file**. | 3. JavaScript fetches **only the necessary data/template**. |
-
 | 4. The browser reloads entirely, displaying the new page. | 4. JavaScript updates the URL (without reloading) and injects the new content into the existing page. |
 
 
