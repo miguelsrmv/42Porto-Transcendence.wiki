@@ -1,28 +1,94 @@
-In this page, a simple overview of the database design of ft_transcendence is presented. Below is the database schema and its ER diagram.
+This page provides an overview of the database design used in `ft_transcendence`. The database is implemented using **SQLite** and managed through **Prisma ORM**. It handles user authentication, friendships, matches, leaderboard tracking, and tournament participation.
+
+> **Note:** Tournament metadata and scores are stored on the **blockchain**. The local database only tracks which users have joined which tournaments.
+
+---
+
+## Schema Diagram
+
+Below is the current structure of the relational database:
 
 <div class="container">
-  <img src="https://github.com/user-attachments/assets/175ad174-f2e7-413f-8d8b-51b1c5c9bdad" alt="Database Schema" width=59% />  
-  <img src="https://github.com/user-attachments/assets/45986aeb-cfa4-4d36-a8a3-40eb9d9efd9e" alt="ER Diagram" width=40% />  
+  <img width="577" height="549" alt="Database Schema" src="https://github.com/user-attachments/assets/b04f0291-60e6-4024-bf77-11c970923ef7" />  
 </div>
 
+---
 
+## User Management
 
-# User Management
-- **USER**: Stores user authentication information such as username, email, hashed password, and corresponding salt.   
-- **PROFILE**: Stores player details and stats such as wins, losses, experience points, profile picture, full name, and bio.
-- **FRIEND**: Handles user friendships, including friendship start date, status, and who sent the request (initiator).   
-# Tournament & Matches  
-- **TOURNAMENT**: Defines tournaments, including creator, start date, and maximum participants.   
-- **TOURNAMENT_PARTICIPANT**: Tracks users participating in a tournament with optional alias and final ranking.   
-- **MATCH**: Stores individual match details like date, mode, duration, and associated tournament.   
-- **MATCH_SETTINGS**: Defines settings for a match, such as power-ups, ball speed, paddle speed, and map.   
-# Gameplay Tracking
-- **MATCH_PARTICIPANT**: Links users to matches, recording scored points and whether they won.   
-- **MATCH_EVENT**: Logs in-game events (e.g., goal scored, power-up used) with timestamps.   
+- **USER**  
+  Stores user authentication and profile information. This includes login credentials, session state, 2FA configuration, and avatar customization.
 
+  **Key fields:**
+  - `email`, `username`, `hashedPassword`, `salt`
+  - `avatarUrl`, `createdAt`, `lastActiveAt`
+  - `sessionToken`, `sessionExpiresAt`
+  - `secret2FA`, `enabled2FA`
+  - Relations to friends, matches, leaderboard, and tournaments
 
-### Notes:
-- Some views may be created to facilitate fetching certain data (e.g., a leaderboard view that dynamically ranks users based on experience and wins).
-- Tournament results will be stored in the Blockchain
-- User online status can be handled elsewhere other than the database.
+- **FRIENDSHIP**  
+  Manages user-to-user friend requests and relationships.
 
+  **Key fields:**
+  - `initiatorId`: user who sends the request
+  - `recipientId`: user who receives the request
+  - `status`: current state of the friendship (either `PENDING` or `ACCEPTED`)
+  - `createdAt`, `updatedAt`
+  
+  Friendships are bidirectional and uniquely enforced via composite constraints.
+
+---
+
+## Tournaments & Matches
+
+- **TOURNAMENT_PARTICIPANT**  
+  Tracks user participation in blockchain-based remote tournaments. Only participation metadata is stored locally.
+
+  **Key fields:**
+  - `userId`, `tournamentId`
+  - `tournamentType`: game mode selected
+  - `createdAt`
+  
+  Uniqueness is enforced per `(tournamentId, userId)` pair.
+
+- **MATCH**  
+  Records each remote 1v1 match between two users.
+
+  **Key fields:**
+  - `user1Id`, `user2Id`: participating players
+  - `user1Score`, `user2Score`
+  - `user1Character`, `user2Character`
+  - `user1Alias`, `user2Alias`
+  - `winnerId`: optional link to the winner
+  - `mode`: game mode (e.g., `CLASSIC`, `CRAZY`)
+  - `createdAt`, `stats`
+
+  Character fields use an enum (e.g., `MARIO`, `LINK`, `SONIC`).
+
+---
+
+## Rankings
+
+- **LEADERBOARD**  
+  Maintains user ranking and score data for performance tracking.
+
+  **Key fields:**
+  - `userId`: references `USER`, unique
+  - `score`: current total points
+
+  Each user has exactly one leaderboard entry.
+
+---
+
+## Enums Used
+
+- **FriendshipStatus**
+  - `PENDING`
+  - `ACCEPTED`
+
+- **GameMode**
+  - `CLASSIC`
+  - `CRAZY`
+
+- **Character**
+  - `NONE`, `MARIO`, `LINK`, `PIKACHU`, `SONIC`, `KIRBY`, `YOSHI`, `DK`, `MEWTWO`, `BOWSER`, `SAMUS`, `CAPFALCON`, `SNAKE`
