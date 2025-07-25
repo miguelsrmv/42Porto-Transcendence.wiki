@@ -1,4 +1,4 @@
-**Fastify** is a modern web framework for Node.js designed for speed and low overhead. It is schema-driven, highly extensible, and built for performance, perfect for real-time or game-centric applications. This backend utilizes Fastify to power the website's API, manage persistent data with **Prisma**, and support **WebSocket communication** for real-time gameplay. The architecture emphasizes **modularity**, **type safety**, and **clean separation of concerns**, enabling both scalability and maintainability.
+[Fastify](https://fastify.dev/) is a modern web framework for Node.js designed for speed and low overhead. It is schema-driven, highly extensible, and built for performance, perfect for real-time or game-centric applications. This backend utilizes Fastify to power the website's API, manage persistent data with **Prisma**, and support **WebSocket communication** for real-time gameplay. The architecture emphasizes **modularity**, **type safety**, and **clean separation of concerns**, enabling both scalability and maintainability.
 
 ---
 
@@ -51,6 +51,46 @@ app.register(userRoutes, { prefix: '/users' });
 export default app;
 
 ```
+## Prisma ORM integration 
+
+Whenever the backend needs to communicate with the database, it uses a single [Prisma](https://www.prisma.io/docs) client instance (which was extended in this project to always hash user passwords before storing them).
+
+```ts
+// --- File: src/utils/prisma.ts ---
+
+export const prisma = new PrismaClient().$extends(userExtension);
+
+```
+
+```ts
+// --- File: src/utils/prismaExtensions.ts ---
+
+export const userExtension = Prisma.defineExtension({
+  query: {
+    user: {
+      create: async ({ args, query }) => {
+        const { hash, salt } = hashPassword(args.data.hashedPassword);
+        args.data.hashedPassword = hash;
+        args.data.salt = salt;
+        args.data.leaderboard = { create: {} };
+        return query(args);
+      },
+    },
+  },
+});
+
+```
+
+Prisma’s API design makes it easy to include or exclude fields explicitly. Moreover, it protects against SQL injections by parameterizing all queries.
+
+```ts
+// --- File: src/api/controllers/user.controller.ts ---
+
+const user = await prisma.user.findUniqueOrThrow({
+    where: { id: request.params.id },
+    select: { username: true, lastActiveAt: true, avatarUrl: true, sessionExpiresAt: true },
+  });
+```
 
 # API Request Lifecycle (User Example)
 
@@ -72,6 +112,8 @@ export async function userRoutes(fastify: FastifyInstance) {
 
 ## 2. Schema & Validation
 
+This schema ensures all required fields are present and properly formatted, with length constraints and no additional properties allowed.
+
 ```ts
 // --- File: src/api/schemas/user.schema.ts ---
 
@@ -90,6 +132,7 @@ export const createUserSchema = {
 };
 
 ```
+The `userCreateValidation` function performs additional validation on the user creation request, checking for invalid characters in the username, proper email format, strong password rules, and matching passwords.
 
 ```ts
 // --- File: src/api/validation/users.validation.ts ---
@@ -112,6 +155,7 @@ export async function userCreateValidation(
 ```
 
 ## 3. Controller
+If the request passes the validation phase, it gets handled by the controller function.
 
 ```ts
 // --- File: src/api/controllers/user.controller.ts ---
@@ -169,6 +213,80 @@ export async function getUserGlobalStats(matches: Match[], userId: string) {
     rank: await getUserRank(userId),
     tournaments: await getWonTournaments(userId),
   };
+}
+
+```
+
+# Authentication
+
+All protected routes use a Fastify [plugin](https://github.com/fastify/fastify-jwt) that parses and validates a JWT.
+
+```ts
+// --- File: src/api/middlewares/auth.ts ---
+
+fastify.decorate(
+    'jwtAuth',
+    async function (request: FastifyRequest, reply: FastifyReply): Promise<void> {
+      try {
+        const token = request.cookies.access_token;
+        if (!token) return reply.status(401).send({ message: 'Authentication required' });
+        await request.jwtVerify();
+        const { id, sessionId } = request.user;
+        const user = await prisma.user.findUnique({
+          where: { id: id },
+        });
+        if (
+          !user ||
+          user.sessionToken !== sessionId ||
+          !user.sessionExpiresAt ||
+          user.sessionExpiresAt < new Date()
+        ) {
+          reply.clearCookie('access_token');
+          return reply.status(401).send({ message: 'Session invalid or expired' });
+        }
+      } catch (err) {
+        reply.send(err);
+      }
+    },
+  );
+
+```
+
+# Error handling
+
+A **central error handler** is registered in `app.ts` to ensure consistent API responses.
+
+```ts
+// --- File: src/app.ts ---
+
+app.setErrorHandler((error, request, reply) => {
+  handleError(error, request, reply);
+});
+
+```
+
+```ts
+// --- File: src/utils/errorHandler.ts ---
+
+export function handleError(error: unknown, request: FastifyRequest, reply: FastifyReply) {
+  reply.log.error(error);
+  if (error instanceof Prisma.PrismaClientKnownRequestError) {
+    error.message = error.message.split('\n').pop()?.trim() || 'An unexpected error occurred';
+    if (error.code === 'P2025') {
+      return reply.status(404).send(error);
+    }
+    return reply.status(400).send(error);
+  }
+  if (error instanceof Prisma.PrismaClientValidationError) {
+    error.message = error.message.split('\n').pop()?.trim() || 'An unexpected error occurred';
+    return reply.status(400).send(error);
+  }
+  if (error instanceof TypeError) return reply.status(400).send(error);
+  if (error instanceof Prisma.PrismaClientUnknownRequestError) {
+    error.message = 'There was an unexpected problem with the database';
+    return reply.status(500).send(error);
+  }
+  return reply.status(500).send(error);
 }
 
 ```
