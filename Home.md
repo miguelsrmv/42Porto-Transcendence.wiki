@@ -21,7 +21,7 @@ This was our final challenge for overcoming [42 Porto](https://www.42porto.com/p
 | Category       | Technologies Used                                |
 | :------------- | :----------------------------------------------- |
 | **Frontend**   | TypeScript, Tailwind CSS                         |
-| **Backend**    | Node.js, Fastify, WebSockets                     |
+| **Backend**    | Node.js, Fastify, WebSockets, Prisma             |
 | **Database**   | SQLite                                           |
 | **Blockchain** | Solidity, Avalanche (Fuji Testnet)               |
 | **DevOps**     | Docker, Nginx                                    |
@@ -46,6 +46,9 @@ Ready to explore the code? These pages break down the entire architecture.
 
 - **[Database Design](https://github.com/miguelsrmv/42Porto-Transcendence/wiki/Database-design)**  
   A look at our database schemas and how user data is organized.
+
+- **[Fastify Backend Architecture](https://github.com/miguelsrmv/42Porto-Transcendence/wiki/Fastify-Backend-Architecture)**   
+ How our backend handles HTTP and WebSocket communication with clean separation of concerns.
 
 ---
 
