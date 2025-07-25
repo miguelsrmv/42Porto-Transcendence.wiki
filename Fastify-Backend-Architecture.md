@@ -291,3 +291,87 @@ export function handleError(error: unknown, request: FastifyRequest, reply: Fast
 
 ```
 
+# WebSocket Real-Time Logic
+
+This WebSocket system powers **real-time communication for remote multiplayer games**. All related logic lives in `src/ws/`, fully decoupled from HTTP routes. This modular design separates real-time gameplay interactions (e.g., movement, joining, power-ups) from traditional RESTful APIs.
+
+## 1. Route Definition
+
+WebSocket endpoints are defined in `src/ws/websocket.routes.ts`. Each route represents a communication channel for either single matches or tournaments.
+
+```ts
+// --- File: src/ws/websocket.routes.ts ---
+
+export async function WSRoutes(fastify: FastifyInstance) {
+  fastify.get('/ws', { websocket: true, onRequest: [fastify.jwtAuth] }, handleSocketConnection);
+  fastify.get('/ws/tournament', { websocket: true, onRequest: [fastify.jwtAuth] }, handleSocketConnectionTournament);
+}
+
+```
+- The `onRequest` hook enforces authentication before establishing a socket connection.
+- Single-match and tournament logic are handled by separate handlers to isolate gameplay types.
+
+## 2. Socket Event Handling
+
+The connection handler sets up listeners for incoming messages and disconnections. It also includes a basic keep-alive mechanism to close inactive sockets.
+
+```ts
+// --- File: src/ws/handlers/remoteGameRouter.ts ---
+
+export async function handleSocketConnection(socket: WebSocket, request: FastifyRequest) {
+  let clientLastActive = Date.now() / 1000;
+  const keepAlive = setInterval(() => {
+    const currentTime = Date.now() / 1000;
+    if (currentTime - clientLastActive > 30) closeSocket(socket);
+  }, 15000); // every 15 seconds
+
+  socket.on('message', async (message) => {
+    clientLastActive = Date.now() / 1000;
+    try {
+      await messageTypeHandler(JSON.parse(message.toString()), socket, request.user.id);
+    } catch (err) {
+      console.error('Error handling message:', err);
+    }
+  });
+
+  socket.on('close', async () => {
+    try {
+      const playerId = playerManager.getPlayerId(socket);
+      if (!playerId) return;
+      await sessionManager.removePlayerSessionManager(playerId);
+      playerManager.unregister(socket);
+    } catch (err) {
+      console.error('Error closing socket:', err);
+    }
+    clearInterval(keepAlive);
+  });
+}
+
+```
+> **Keep-alive** logic ensures inactive clients are disconnected after 30 seconds of silence.
+
+## 3. Message Routing
+
+Incoming messages are parsed and routed based on their `type` field using the `messageTypeHandler` function. This acts as a dispatcher that maps message types to their corresponding handlers.
+
+```ts
+// --- File: src/ws/handlers/remoteGameRouter.ts ---
+
+async function messageTypeHandler(message: ClientMessage, socket: WebSocket, userId: string) {
+  switch (message.type) {
+    case 'join_game': {
+      await joinGameHandler(socket, userId, message.playerSettings);
+      break;
+    }
+    case 'movement': {
+      movementHandler(socket, message.direction);
+      break;
+    }
+    case 'power_up': {
+      await powerUpHandler(socket);
+      break;
+    }
+  }
+}
+
+```
