@@ -55,6 +55,9 @@ Ready to explore the code? These pages break down the entire architecture.
 - **[Fastify Backend Architecture](https://github.com/miguelsrmv/42Porto-Transcendence/wiki/Fastify-Backend-Architecture)**   
  How our backend handles HTTP and WebSocket communication with clean separation of concerns.
 
+- **[WebSocket Architecture](https://github.com/miguelsrmv/42Porto-Transcendence/wiki/WebSocket-Architecture)**
+ A global view on how we used WebSockets for a robust real-time multiplayer gaming system
+
 ---
 
 <details>
