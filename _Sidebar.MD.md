@@ -7,5 +7,5 @@
 - [Notes on Game Balance](https://github.com/miguelsrmv/42Porto-Transcendence/wiki/Notes-on-Game-Balance)
 - [Database Design](https://github.com/miguelsrmv/42Porto-Transcendence/wiki/Database-design)
 - [Fastify Backend Architecture](https://github.com/miguelsrmv/42Porto-Transcendence/wiki/Fastify-Backend-Architecture)
-
+- [WebSocket Architecture](https://github.com/miguelsrmv/42Porto-Transcendence/wiki/WebSocket-Architecture)
 
