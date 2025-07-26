@@ -46,7 +46,7 @@ Ready to explore the code? These pages break down the entire architecture.
 - **[Client vs. Server Authority](https://github.com/miguelsrmv/42Porto-Transcendence/wiki/Client-vs.-Server-Authority)**  
   Our strategy for authoritative game logic and a cheat-resistant design.
 
-- **[Notes on Game Balance](https://github.com/miguelsrmv/42Porto-Transcendence/wiki/Notes-on-Game-Balance)**
+- **[Notes on Game Balance](https://github.com/miguelsrmv/42Porto-Transcendence/wiki/Notes-on-Game-Balance)**  
   How we achieved a satisfactory player experience on our custom game mode.
 
 - **[Database Design](https://github.com/miguelsrmv/42Porto-Transcendence/wiki/Database-design)**  
