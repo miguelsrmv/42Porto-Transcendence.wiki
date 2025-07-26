@@ -70,14 +70,3 @@ Contains Dockerfiles and configurations for different services
 
 #### Root Level (`srcs/requirements/`)
 - `docker-compose.yml`: Defines and configures all services
-
-
-# How It Works
-
-1. **Users sign in** using Google authentication and optionally enable 2FA, or as guests.
-2. **Matchmaking pairs players** for a Pong game.
-3. **Game results are stored** in a database and optionally recorded on the blockchain.
-4. **Users can track their stats** and view leaderboards.
-Note: Games can be played locally, remotely, as single games or as parts of tournaments.
-
-For detailed documentation, refer to individual sections in this wiki!
