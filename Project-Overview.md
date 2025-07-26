@@ -20,7 +20,57 @@
 
 # Repository Structure
 
-- The repository structure can be read at the repos' home README.md file.
+## Root Directory
+
+- `Makefile`: Contains build automation rules and commands for the project
+- `en.subject.pdf`: Project requirements and specifications document
+- `srcs/`: Source code and infrastructure configurations
+- `docs/`: Comprehensive project documentation
+
+## Documentation Structure (`docs/`)
+
+### API Documentation (`docs/api/`)
+- API specifications
+- Endpoint documentation
+- Request/response examples
+- Authentication details
+
+### Architecture (`docs/architecture/`)
+- System design documents
+- Infrastructure diagrams
+
+### Assets (`docs/assets/`)
+- Images used in documentation
+- Videos used in README file
+
+### Scripts (`docs/scripts/`)
+- Scripts for testing
+
+## Source Code Structure (`srcs/`)
+
+### Requirements (`srcs/requirements/`)
+Contains Dockerfiles and configurations for different services
+
+#### Backend (`backend/`)
+- Backend service Dockerfile
+- Application server configuration
+
+#### Blockchain (`blockchain/`)
+- Blockchain service Dockerfile
+- Blockchain node configuration
+
+#### Database (`database/`)
+- Database service Dockerfile
+- Database initialization scripts
+
+#### Frontend (`frontend/`)
+- Compilation container
+- Web server Dockerfile
+- Server configuration files
+
+#### Root Level (`srcs/requirements/`)
+- `docker-compose.yml`: Defines and configures all services
+
 
 # How It Works
 
