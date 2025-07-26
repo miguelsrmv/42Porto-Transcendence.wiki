@@ -53,6 +53,17 @@ public async attributePlayerToSession(ws: WebSocket, settings: leanGameSettings)
 The `TournamentManager` orchestrates complex multi-round tournaments with bracket progression and state management.
 
 ```ts
+// --- File: src/ws/managers/tournamentManager.ts ---
+
+private async createTournament(ws: WebSocket, settings: leanGameSettings) {
+  const newTournament = new Tournament(settings.gameType);
+  await newTournament.setPlayer(ws, settings);
+  this.getTournaments(settings.gameType).push(newTournament);
+  this.playerTournaments.set(settings.playerID, newTournament);
+}
+```
+
+```ts
 // --- File: src/ws/tournament.ts ---
 
 private async checkIfAllWinnersReady() {
