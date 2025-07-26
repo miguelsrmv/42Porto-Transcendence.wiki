@@ -1,7 +1,4 @@
-
-# Attack System & Balance Philosophy
-
-Welcome to the developer's corner of the Transcendence Wiki. This page details the core philosophy behind our game's balance, focusing on how character-specific attacks are designed to be fair, competitive, and fun.
+This page details the core philosophy behind our game's balance, focusing on how character-specific attacks are designed to be fair, competitive, and fun.
 
 ## The Core Mechanism: Duration & Cooldown
 
