@@ -6,6 +6,7 @@ Our goal was to build more than just a game—it's a complete web application fe
 
 This was our final challenge for overcoming [42 Porto](https://www.42porto.com/pt/)'s Common Core Curriculum!
 
+For detailed documentation, refer to individual sections in this wiki!
 ---
 
 ### **✨ Core Features**
