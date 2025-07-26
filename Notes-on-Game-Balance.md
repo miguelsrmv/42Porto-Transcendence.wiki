@@ -1,4 +1,4 @@
-This page details the core philosophy behind our game's balance, focusing on how character-specific attacks are designed to be fair, competitive, and fun.
+As part of our project, we developed a variant of the Classic Pong game called Crazy Pong. On this variant, players can use different characters to modify the game (ball speed, paddle size, visual changes, interfering with the opponents' controls or the ball's trajectory, etc) . This page details the core philosophy behind our game's balance, focusing on how character-specific attacks are designed to be fair, competitive, and fun.
 
 ## The Core Mechanism: Duration & Cooldown
 
