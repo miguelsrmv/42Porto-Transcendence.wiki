@@ -43,7 +43,7 @@ Ready to explore the code? These pages break down the entire architecture.
 - **[SPA Architecture – Routing and View Loading](https://github.com/miguelsrmv/42Porto-Transcendence/wiki/SPA-Architecture-%E2%80%90-Routing-and-View-Loading)**  
   The secrets behind our fast and responsive single-page application.
 
-- **[Game State Management – Client vs. Server Authority](https://github.com/miguelsrmv/42Porto-Transcendence/wiki/Game-State-Management-%E2%80%90-Client-vs.-Server-Authority)**  
+- **[Client vs. Server Authority](https://github.com/miguelsrmv/42Porto-Transcendence/wiki/Game-State-Management-%E2%80%90-Client-vs.-Server-Authority)**  
   Our strategy for authoritative game logic and a cheat-resistant design.
 
 - **[Database Design](https://github.com/miguelsrmv/42Porto-Transcendence/wiki/Database-design)**  
